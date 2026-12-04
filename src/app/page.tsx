@@ -1,0 +1,40 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { BottomCta, DownloadBox } from "@/components/site-chrome";
+import { BlogCard } from "@/components/blog-card";
+import { blogPosts } from "@/lib/blog";
+import { coaches, faqs, reviews } from "@/lib/content";
+import { JsonLd, pageMetadata, siteUrl, smartDownload } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata("/", "Stamina | Personalised Triathlon Training App", "Personalised triathlon training for swim, bike and run. Adaptive plans for your fitness, race goals and schedule. Start your 7-day free trial.");
+
+const asset = (name: string) => `/stamina-assets/${name}`;
+const heroScreens = [
+  ["84dpojzDzbRVonVS3QV6ra32KE.png", "Structured run workout with coach notes"],
+  ["XkO0M3eUHrRJNmAxZ97B3riYQI.png", "Weekly triathlon training plan"],
+  ["p0WpL6RtVQr1gySoYBgfk7eH9A.png", "Stamina training dashboard and race countdown"],
+  ["eGaFHRvdfgzOzRJ33bwEcLOeqy4.png", "Completed run workout and pace data"],
+  ["eIK3Vc3eomWRWT9MQm4tAfmR7w.png", "Triathlon race search and selection"],
+] as const;
+const features = [
+  ["Personalised Training Plan", "Your plan is 100% customised to your fitness level, ensuring the right balance of volume and intensity.", "X308WHN0kaDEtIZLYVBCcQbo0.png", "Personalised swim, bike and run training plan"],
+  ["Your workouts, ready on your devices", "Every session syncs to your Garmin, Apple Watch, COROS or Wahoo. Rides sync to Zwift and ROUVY. Connect Strava and Calendar, and swap sessions with Next Best Workout.", "sWB4CsuQikxwDGXyr0KP7qUQkrM.png", "Stamina device integrations screen"],
+  ["Add races along the way", "Add a 10K, half marathon, marathon, or other race along the way. Stamina adjusts your training around each goal, then seamlessly shifts the focus back to your main triathlon.", "mI7aPvt8IuyPj7LEWU4TlGCCjE.png", "Additional race calendar in Stamina"],
+  ["Train around YOUR schedule", "Fit training around your life. Set your weekly availability and add races along the way, so your plan stays focused on what matters to you. Include run club, group rides and masters' swim.", "Qj5OFCxhnlkULn6cGZN3zcOfIcA.png", "Weekly swim availability settings"],
+  ["Expert insight in every workout", "Train with tips and comments written by Ari, Marjolaine and Greg. Their experience also helped shape the training algorithm behind every plan.", "Vz1rwRoWbWu4fHGXxVyzPVR4Zs.png", "Coach guidance in a swim workout"],
+  ["Adapts as you improve", "When we notice a performance improvement, we'll notify you with updated pacing zones for your bike or run.", "9iBYwqY1CSQJzXxMONGUlpDNQIA.png", "Updated run pacing zones in Stamina"],
+] as const;
+
+export default function Home() {
+  return <main className="original-home">
+    <JsonLd data={[{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Stamina", applicationCategory: "HealthApplication", operatingSystem: "iOS, Android", url: siteUrl, aggregateRating: { "@type": "AggregateRating", ratingValue: 4.8, reviewCount: 300 }, offers: [{ "@type": "Offer", price: "19.99", priceCurrency: "USD", description: "Monthly subscription" }, { "@type": "Offer", price: "119.99", priceCurrency: "USD", description: "Annual subscription" }] }, { "@context": "https://schema.org", "@type": "Organization", name: "Stamina Technologies Limited", url: siteUrl, email: "support@joinstamina.com" }]} />
+    <section className="original-hero"><div className="hero-glow" /><div className="container hero-center"><h1>Triathlon training,<br />adapted to you.</h1><p>A personalised swim, bike and run plan that adapts<br className="desktop-break" /> to your fitness, race goals and weekly schedule.</p><DownloadBox /></div><div className="hero-screens">{heroScreens.map(([src, alt], i) => <img src={asset(src)} alt={alt} key={src} className={i === 2 ? "hero-screen-main" : ""} />)}</div></section>
+    <section className="original-testimonials" id="testimonials"><div className="container"><h2>Trusted by 50K+ triathletes</h2><p>From beginners to IRONMAN world championship qualifiers</p></div><div className="review-scroller"><div className="review-track">{[0, 1].map(copy => <div className="review-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>{reviews.map(([name, date, title, quote]) => <article className="review-card" key={name}><div className="review-top"><strong>{name}</strong><img src={asset("r3NtagkmNV2GFBddKAi9QQeP3dw.svg")} alt="App Store" width="18" height="18" /></div><div className="review-rating"><span aria-label="5 out of 5 stars">★★★★★</span><time>{date}</time></div><h3>{title}</h3><p>{quote}</p></article>)}</div>)}</div></div></section>
+    <section className="original-coaches container" id="coaches"><div className="center-heading"><h2>Meet the Coaches</h2><p>Ari, Marjolaine and Greg helped shape our training algorithm<br className="desktop-break" /> and wrote the tips and comments you'll find under every workout.</p></div><div className="original-coach-grid">{coaches.map((coach, i) => <article key={coach.name}><img src={asset(["EYTp1q9qjadG0h9gj4aOCYYuFYg.jpeg","FKi03lwRKGV1GrudN9wPiNZSo8Y.png","9c5yRJqMtM3ddH3pWx4zfu2yBo.png"][i])} alt={`${coach.name}, ${coach.role}`} /><h3>{coach.name}</h3><ul>{coach.facts.map(fact => <li key={fact}>{fact}</li>)}</ul><blockquote>“{coach.quote}”</blockquote></article>)}</div><Link className="home-more-link" href="/coaches">Meet the coaches in detail ↗</Link></section>
+    <section className="original-features container" id="features"><div className="center-heading"><h2>Everything you need to train, in one app</h2><p>Structured swim, bike and run training for every distance.</p></div>{features.map(([title, text, img, alt], i) => <article className={`original-feature feature-${i + 1}`} key={title}><div className="feature-image"><img src={asset(img)} alt={alt} /></div><div className="feature-text"><h3>{title}</h3><p>{text}</p>{i === 4 && <Link href="/coaches">Meet the coaches ↗</Link>}</div></article>)}<Link className="home-more-link" href="/features">Explore all features and integrations ↗</Link></section>
+    <section className="original-pricing container" id="pricing"><div className="center-heading"><h2>Pricing</h2><p>Everything is included, monthly or annual.</p></div><div className="original-price-grid"><article><h3>Monthly</h3><div className="price-number">$19.99 <span>/ month</span></div><p>Billed every month</p><a href={smartDownload}>Start free trial</a></article><article className="annual"><div className="save-pill">Save 50%</div><h3>Annual</h3><div className="price-number">$119.99 <span>/ year</span></div><p>Billed every year</p><a href={smartDownload}>Start free trial</a></article></div><div className="included"><h3>Both plans include</h3><ul><li>Personalised swim, bike &amp; run plan</li><li>Unlimited workouts &amp; race goals</li><li>Sync workouts to your device</li><li>Adapts to your weekly schedule</li><li>7 days free, no credit card required</li></ul></div><Link className="home-more-link" href="/pricing">Compare plans and start your trial ↗</Link></section>
+    <section className="original-faq container" id="faq"><div className="center-heading"><h2>Frequently asked questions</h2><p>Everything you need to know about Stamina. Find answers to the most common questions below.</p></div><div className="home-accordion">{faqs.map(({ question, answer }) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div><Link className="home-more-link" href="/faq">See all FAQ answers ↗</Link></section>
+    <section className="home-blog container" aria-labelledby="home-blog-title"><div className="blog-list-heading"><div><span className="blog-pill">✦ STAMINA STORIES ✦</span><h2 id="home-blog-title">Stories for the start line</h2></div><Link href="/blog">View all articles ↗</Link></div><div className="blog-grid">{blogPosts.slice(0, 3).map(post => <BlogCard post={post} key={post.slug} />)}</div></section>
+    <BottomCta />
+  </main>;
+}

@@ -1,0 +1,9 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata("/support", "Stamina Support | App Setup & Training Help", "Get help with Stamina app setup, Zwift workout syncing, devices, training plans and subscriptions. Contact the Stamina team.");
+
+export default function Support() {
+  return <main className="support-page"><section className="support-hero"><div className="container"><span className="story-kicker">STAMINA SUPPORT</span><h1>Need help with Stamina?</h1><p>Find setup help below, or get in touch with the Stamina team.</p></div></section><section className="support-content container"><div className="support-grid"><a className="support-article" href="https://www.joinstamina.com/support/how-to-connect-zwift-to-stamina"><div className="support-article-art"><span className="support-article-icon" aria-hidden="true">↗</span><span>ZWIFT × STAMINA</span></div><div className="support-article-copy"><span>4 MIN READ · UPDATED JUN 2026</span><h2>How to connect Zwift to Stamina</h2><p>Connect Zwift to Stamina, understand how workout syncing works, and learn how to disconnect your account.</p><strong>Read article ↗</strong></div></a><aside className="support-contact"><span className="story-kicker">NEED A HAND?</span><h2>We're here to help.</h2><p>Questions about getting started, syncing devices or your subscription? Email us and we'll help.</p><a href="mailto:support@joinstamina.com">Email support ↗</a><p className="support-email">support@joinstamina.com</p></aside></div><div className="support-more"><h2>Looking for a quick answer?</h2><p>Our FAQ covers training plans, supported devices and how Stamina adapts as you improve.</p><Link href="/faq">Browse frequently asked questions ↗</Link></div></section></main>;
+}

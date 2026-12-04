@@ -1,0 +1,18 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { BottomCta } from "@/components/site-chrome";
+import { JsonLd, pageMetadata, siteUrl } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata("/about", "About Stamina | The Team Behind Your Triathlon Plan", "Meet Stamina's founders and learn why they built accessible, personalised triathlon training for athletes around the world.");
+
+export default function About() {
+  return <main className="story-page">
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "Organization", name: "Stamina Technologies Limited", url: siteUrl, foundingDate: "2024-09", founders: [{ "@type": "Person", name: "Willem Duyck" }, { "@type": "Person", name: "Shuowang He" }] }} />
+    <section className="story-hero"><div className="container"><span className="story-kicker">ABOUT STAMINA</span><h1>Training that fits your life. <span>Built by people who get it.</span></h1><p>Stamina makes personalised triathlon training accessible to every athlete, from a first Sprint to an IRONMAN World Championship start line.</p><Link className="story-link" href="/features">Explore the app <span aria-hidden="true">↗</span></Link></div></section>
+    <section className="story-stats container" aria-label="Stamina at a glance"><div><strong>50,000+</strong><span>app installs</span></div><div><strong>80+</strong><span>countries</span></div><div><strong>2025</strong><span>launched in October</span></div></section>
+    <section className="story-section container"><div className="story-copy"><span className="story-kicker">WHY WE STARTED</span><h2>Better than a static plan. More accessible than a personal coach.</h2><p>When co-founder Willem Duyck signed up for his first half-distance triathlon in 2023, he found a gap between expensive one-to-one coaching and rigid PDF plans. A chance meeting with Shuowang He, a former Cambridge lightweight rower who had heard the same frustration from triathletes, turned that idea into Stamina.</p><p>They founded the company in September 2024 and launched the app in October 2025. Today, athletes in more than 80 countries use Stamina to bring swimming, cycling and running into one clear plan.</p></div><div className="story-art"><img src="/stamina-assets/XkO0M3eUHrRJNmAxZ97B3riYQI.png" alt="Stamina app training dashboard" /></div></section>
+    <section className="story-method"><div className="container"><span className="story-kicker">THE METHOD</span><h2>Real coaching expertise, built into every plan.</h2><p>Stamina's training algorithm was developed alongside professional triathletes and coaches. It balances your fitness, time and race goals across swim, bike and run, while coach-written guidance explains the work behind each session.</p><div className="story-actions"><Link href="/coaches">Meet the coaches ↗</Link><Link href="/pricing">See plans and pricing ↗</Link></div></div></section>
+    <section className="story-founders container"><span className="story-kicker">THE FOUNDERS</span><h2>Meet the people behind Stamina</h2><div className="founder-grid"><article><span>01</span><h3>Willem Duyck</h3><p className="founder-role">Co-founder &amp; CEO</p><p>A former product manager, licensed triathlon coach and competitive age-group triathlete who has raced at the IRONMAN 70.3 World Championship.</p></article><article><span>02</span><h3>Shuowang He</h3><p className="founder-role">Co-founder &amp; CTO</p><p>A Cambridge engineering graduate and former lightweight rower. He previously led product at Quester.io.</p></article></div><a className="story-source" href="https://stamina-presskit.vercel.app/#facts">Company facts and media in the official press kit ↗</a></section>
+    <BottomCta />
+  </main>;
+}
